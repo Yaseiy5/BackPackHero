@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="backpackhero" default="jar" basedir=".">
+
+    <property name="src" value="src"/>
+    <property name="classes" value="classes"/>
+    <property name="lib" value="lib"/>
+    <property name="docs" value="docs"/>
+    <property name="javadoc.dir" value="docs/doc"/>
+    <property name="jar.name" value="BackpackHero.jar"/>
+
+    <property name="java.release" value="25"/>
+
+    <property name="jdk25.home" value="/usr/lib/jvm/jdk-25-oracle-x64"/>
+    <property name="javac25" value="${jdk25.home}/bin/javac"/>
+    <property name="javadoc25" value="${jdk25.home}/bin/javadoc"/>
+
+    <path id="classpath">
+        <fileset dir="${lib}">
+            <include name="**/*.jar"/>
+        </fileset>
+    </path>
+
+    <target name="clean">
+        <delete dir="${classes}"/>
+        <delete dir="${javadoc.dir}"/>
+        <delete file="${jar.name}"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="${classes}"/>
+
+        <javac
+            fork="true"
+            executable="${javac25}"
+            srcdir="${src}"
+            destdir="${classes}"
+            release="${java.release}"
+            classpathref="classpath"
+            encoding="UTF-8"
+            debug="true">
+        </javac>
+    </target>
+
+    <target name="javadoc">
+        <mkdir dir="${javadoc.dir}"/>
+
+        <javadoc
+            fork="true"
+            executable="${javadoc25}"
+            destdir="${javadoc.dir}"
+            sourcepath="${src}"
+            classpathref="classpath"
+            access="private"
+            encoding="UTF-8"
+            charset="UTF-8"
+            failonerror="true">
+
+            <arg value="--release"/>
+            <arg value="${java.release}"/>
+
+        </javadoc>
+    </target>
+
+    <target name="jar" depends="compile">
+        <jar destfile="${jar.name}" basedir="${classes}">
+            <manifest>
+                <attribute name="Main-Class" value="fr.uge.backpackhero.BackpackHero"/>
+                <attribute name="Class-Path" value="lib/zen-6.0.jar"/>
+            </manifest>
+        </jar>
+    </target>
+
+</project>
+
